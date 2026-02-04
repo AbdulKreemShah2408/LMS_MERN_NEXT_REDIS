@@ -23,26 +23,30 @@ const CoursesContent = () => {
   const [category, setCategory] = useState("All");
   const layoutCategories = categories?.layout?.categories;
 
-  useEffect(() => {
-    if (!data?.course) return;
-    if (searchTerm) {
-      setCourses(
-        data.course.filter((item: any) =>
-          item.name.toLowerCase().includes(searchTerm.toLowerCase())
-        )
-      );
-    } else if (category === "All") {
-      setCourses(data.course);
-    } else {
-      setCourses(
-        data.course.filter(
-          (item: any) =>
-            item.categories &&
-            item.categories.toLowerCase() === category.toLowerCase()
-        )
-      );
-    }
-  }, [category, data, searchTerm]);
+useEffect(() => {
+  
+  const fetchedCourses = data?.courses; 
+
+  if (!fetchedCourses) return;
+
+  if (searchTerm) {
+    setCourses(
+      fetchedCourses.filter((item: any) =>
+        item.name.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    );
+  } else if (category === "All") {
+    setCourses(fetchedCourses); 
+  } else {
+    setCourses(
+      fetchedCourses.filter(
+        (item: any) =>
+          item.categories &&
+          item.categories.toLowerCase() === category.toLowerCase()
+      )
+    );
+  }
+}, [category, data, searchTerm]);
 
   return (
     <>
